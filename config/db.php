@@ -1,16 +1,28 @@
 <?php 
-$host = "localhost";
-$dbname = "kraya";
-$user = "root";
-$pass = "fakePassword";
 
-$sdn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
-try{
+function db(){
+    static $pdo = null;
+    
 
-}
-catch(){
+    if($pdo === null){
+        $host = "localhost";
+        $dbname = "kraya";
+        $user = "root";
+        $pass = "123yyYY@@";
 
+        $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
+
+        try{
+            $pdo = new PDO($dsn, $user, $pass);
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        }
+        catch(PDOException $e){
+            error_log($e->getMessage());
+        }
+
+        }
+        return $pdo;
 }
 ?>
 

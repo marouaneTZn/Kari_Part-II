@@ -19,6 +19,7 @@ function db(){
         }
         catch(PDOException $e){
             error_log($e->getMessage());
+            die("Database connection failed. Please try again later.");
         }
 
         }
